@@ -1,0 +1,8 @@
+# Also covers this repo's .mjs scripts
+.lintstagedrc.json
+# Questions go to Discussions, and blank issues are off
+.github/ISSUE_TEMPLATE/config.yml
+# The template's labels plus this repo's own: ci, tests, and one for each package
+.github/labels.yml
+# Labels by package (core, cli, web, skill) instead of the template's web layout
+.github/labeler.yml
