@@ -4,3 +4,7 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: false
+
+# cf brings in miniflare, which pins ws 8.23.1 exactly; 8.23.4 fixes its advisories.
+overrides:
+  ws: ^8.23.4
