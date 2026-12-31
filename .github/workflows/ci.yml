@@ -117,8 +117,8 @@ jobs:
         run: scripts/smoke-pack.sh
 
   web-e2e:
-    # Drives the built web app in real Chromium against `wrangler dev`, so the same headers and CSP
-    # apply as in production: no request after load, nothing stored, keyboard access, accessibility.
+    # Drives the built web app in real Chromium as Cloudflare would serve it, so the same headers
+    # and CSP apply as in production: no request after load, nothing stored, keyboard access, accessibility.
     name: Web end-to-end (Chromium)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -140,10 +140,10 @@ jobs:
       - name: Build the web app
         run: pnpm --filter @shortcuts-doctor/web build
       - name: Check the deploy configuration
-        # Validates wrangler.jsonc and the assets directory without credentials or network.
-        run: pnpm --filter @shortcuts-doctor/web exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run"
+        # Validates cloudflare.config.ts and the assets directory without credentials or network.
+        run: pnpm --filter @shortcuts-doctor/web run deploy --dry-run
         env:
-          WRANGLER_SEND_METRICS: 'false'
+          CF_SEND_TELEMETRY: 'false'
       - name: Install Chromium
         run: pnpm --filter @shortcuts-doctor/web exec playwright install --with-deps chromium
       - name: Run the end-to-end tests

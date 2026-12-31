@@ -28,8 +28,8 @@ the whole engine client-side.
   directive, since browsers enforce the first copy), on any `! header` rule that detaches the CSP
   or another required header, and on any network API, inline script, or external resource in the
   built files. Detaching the CSP for one path will need an explicit exception in the script. The Vite module-preload polyfill
-  is off because it calls `fetch()`. Every matching `_headers` rule applies (checked with `wrangler
-dev`), so a path that matches two rules gets two Content-Security-Policy headers and browsers
+  is off because it calls `fetch()`. Every matching `_headers` rule applies (checked with `pnpm
+serve:built`), so a path that matches two rules gets two Content-Security-Policy headers and browsers
   enforce both; a more specific rule can't relax this policy. Relaxing it for one path (a service
   worker, in #37) means detaching the header first with `! Content-Security-Policy` and then
   setting the replacement, which also keeps the other headers.
@@ -50,7 +50,7 @@ dev`), so a path that matches two rules gets two Content-Security-Policy headers
     enforced), and requires the precache list to match `dist` exactly. `fetch` is allowed in
     `sw.js` and nowhere else.
 - **Deployed from CI on release tags** to `shortcuts.andernet.dev` (custom domain route in
-  `apps/web/wrangler.jsonc`) with `wrangler deploy`. Nothing is deployed from a developer
+  `apps/web/cloudflare.config.ts`) with `cf deploy`. Nothing is deployed from a developer
   machine.
 
 ## Consequences
@@ -61,4 +61,4 @@ dev`), so a path that matches two rules gets two Content-Security-Policy headers
   ADR and would weaken the privacy claim.
 - Dependencies are pinned exactly and the web build is part of `pnpm validate`.
 - The privacy and accessibility claims are tested in a real browser (`apps/web/e2e`, the `web-e2e`
-  CI job), against `wrangler dev` so the shipped `_headers` apply, rather than only in jsdom.
+  CI job), against `pnpm serve:built` so the shipped `_headers` apply, rather than only in jsdom.

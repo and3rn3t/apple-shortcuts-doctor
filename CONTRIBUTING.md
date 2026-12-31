@@ -73,7 +73,7 @@ test(cart): add edge case tests for empty cart
 - The packed npm tarball (`pnpm smoke:pack`) on Node 22 and 24: only `dist/`, `README.md`,
   `package.json`, and `LICENSE` ship, the bin is executable with a shebang, and it inspects a
   fixture in each format (JSON, XML plist, binary plist) with the expected exit codes and `--version`.
-- The web app in real Chromium (`pnpm test:e2e`, Playwright against `wrangler dev` with the shipped
+- The web app in real Chromium (`pnpm test:e2e`, Playwright against `pnpm serve:built` with the shipped
   headers): no request after load, nothing stored, the CSP actually blocking, keyboard access, and
   an axe accessibility scan of each state in both color themes. Install the browser once with
   `pnpm --filter @shortcuts-doctor/web exec playwright install chromium`.
@@ -165,7 +165,7 @@ attestation. Run the same check yourself with `scripts/verify-published.sh X.Y.Z
 
 The same tag also deploys the web app to <https://shortcuts.andernet.dev> when the `DEPLOY_WEB`
 repository variable is `true`. The `deploy-web` job builds `apps/web`, runs the build guard,
-deploys with wrangler, then runs `scripts/verify-deployed.mjs`, which requires every built file to
+deploys with `cf` (Cloudflare's command line tool), then runs `scripts/verify-deployed.mjs`, which requires every built file to
 be served byte-for-byte with the headers in `apps/web/public/_headers` (it retries for up to 5
 minutes). A deploy that serves anything else, such as content injected at the edge, fails the
 release.
@@ -185,7 +185,7 @@ One-time setup (maintainer, in the Cloudflare and GitHub UIs; never paste the to
 
 The first deploy creates the Worker, the DNS record and the certificate for the hostname; it fails
 if `shortcuts.andernet.dev` already has a conflicting DNS record. CI checks the deploy
-configuration on every pull request with `wrangler deploy --dry-run`, which needs no credentials.
+configuration on every pull request with `cf deploy dist --dry-run`, which needs no credentials.
 Re-run a failed deploy from the Actions tab; deploying the same build twice is harmless. Check the
 live site yourself with `node scripts/verify-deployed.mjs https://shortcuts.andernet.dev apps/web/dist`
 after `pnpm --filter @shortcuts-doctor/web build`.
