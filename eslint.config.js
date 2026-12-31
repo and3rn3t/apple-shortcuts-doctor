@@ -7,7 +7,8 @@ export default tseslint.config(
   {
     ignores: [
       'coverage/',
-      // Wrangler's local dev server writes bundled helper code here.
+      // cf writes its build output and local dev state here.
+      '**/.cloudflare/',
       '**/.wrangler/',
       'apps/web/test-results/',
       'apps/web/playwright-report/',

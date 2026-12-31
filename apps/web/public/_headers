@@ -11,7 +11,7 @@
   Cross-Origin-Resource-Policy: same-origin
 
 # The service worker has to fetch the files it precaches, so it gets its own policy. Every matching
-# rule applies, so the page policy above must be detached first (checked with `wrangler dev`).
+# rule applies, so the page policy above must be detached first (checked with `pnpm serve:built`).
 # scripts/check-web-build.mjs allows this one exception and nothing wider.
 /sw.js
   ! Content-Security-Policy

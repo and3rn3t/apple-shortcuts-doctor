@@ -31,9 +31,10 @@ From the repository root:
 pnpm --filter @shortcuts-doctor/web dev      # Vite dev server
 pnpm --filter @shortcuts-doctor/web build    # production build into apps/web/dist
 pnpm --filter @shortcuts-doctor/web exec playwright install chromium   # once
-pnpm test:e2e                                # build, then Playwright against `wrangler dev`
+pnpm test:e2e                                # build, then Playwright against `pnpm serve:built`
 ```
 
-`wrangler dev` serves `dist/` with `_headers` applied, so the e2e tests see the production policy.
+`pnpm serve:built` serves the files that `cf deploy` would upload, with `_headers` applied, so the e2e
+tests see the production policy.
 Deployment is part of the tagged release; see [CONTRIBUTING.md](../../CONTRIBUTING.md#deploying-the-web-app)
 and [ADR-0003](../../docs/adr/0003-web-app-architecture.md).
