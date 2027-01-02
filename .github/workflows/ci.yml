@@ -156,3 +156,27 @@ jobs:
           path: apps/web/test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  # ── The one check that main requires ─────────────────────────
+  # Green when each job passed or had nothing to do, red when one failed or was
+  # cancelled. Require this and not the jobs: GitHub takes a skipped job for a
+  # passed one, also when it was skipped because the job before it failed.
+  result:
+    name: CI result
+    if: always()
+    needs: [validate, workflow-lint, skill-runtime, npm-tarball, web-e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check the job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in
+              success|skipped) ;;
+              *) echo "::error::A required job ended with: $result"; exit 1 ;;
+            esac
+          done
